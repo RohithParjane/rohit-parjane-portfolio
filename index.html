@@ -2271,6 +2271,10 @@ body.po #hero{opacity:0!important;transition:none!important}
 html.rv-lock .lhl,html.rv-lock .lhc{z-index:2147480100!important}
 html.rv-lock .lhd{display:none!important}
 .rv-up{width:38px;height:38px;right:calc(62px + env(safe-area-inset-right,0px));margin-right:12px}
+
+/* recruiter view: only its own scrollbar shows (the page underneath keeps scrolling unlocked) */
+html.rv-lock.rv-lock.rv-lock.rv-lock{scrollbar-width:none!important}
+html.rv-lock::-webkit-scrollbar{width:0;height:0;display:none}
 </style>
 </head><body>
 <div id="cur"></div><div id="ldr" aria-label="Loading"><div class="ln">Rohit<br>Parjane</div><div class="lp"><span id="lnum">0</span><i>%</i></div><div class="lb"><b id="lbar"></b><img class="lemb" id="lemb" alt="" src="img/33c361a64091.webp"></div></div><script>(function(){var n=document.getElementById('lnum'),b=document.querySelector('#ldr .lb');if(!n||!b)return;function u(){var v=Math.max(0,Math.min(100,parseInt(n.textContent,10)||0));b.style.setProperty('--lp',v+'%')}new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u()})();</script>
