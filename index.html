@@ -3178,11 +3178,12 @@ document.addEventListener('visibilitychange',go);
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(built){R=rnd(SEED);build();go()}},250)});
 })();</script>
 <script>(function(){var c=document.getElementById('skycard');if(!c)return;c.addEventListener('click',function(){var o=[].filter.call(document.querySelectorAll('#mood .opt button'),function(b){return b.offsetParent!==null||getComputedStyle(b).display!=='none'});if(!o.length)o=[].slice.call(document.querySelectorAll('#mood .opt button'));if(o.length)o[Math.floor(Math.random()*o.length)].click()})})();</script><script>(function(){[].forEach.call(document.querySelectorAll('.cs[data-m]'),function(cs){var g=cs.closest('.pg'),bs=cs.querySelectorAll('.cstg button');
-function set(m,anim){if(cs.dataset.m===m&&anim)return;var ref=null,top=0;if(anim&&g){var hs=cs.querySelectorAll('h3.sh');for(var k=0;k<hs.length;k++){var r=hs[k].getBoundingClientRect();if(r.height&&r.top>60){ref=hs[k].closest('.blk.ins,section')||hs[k];ref=hs[k];top=r.top;break}}}
+function set(m,anim){if(cs.dataset.m===m&&anim)return;var ref=null,top=0,still=false;if(anim&&g){var h2=cs.querySelector('h2.big'),hr=h2&&h2.getBoundingClientRect();if(hr&&hr.bottom>0)still=true;/* near the top: keep the page where it is */
+ if(!still){var hs=cs.querySelectorAll('h3.sh,h4.sh2');for(var k=0;k<hs.length;k++){var r=hs[k].getBoundingClientRect();if(r.height&&r.top>60&&r.top<innerHeight*.9){ref=hs[k];top=r.top;break}}}}
 cs.dataset.m=m;[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',b.dataset.m===m)});try{localStorage.setItem('rp_cs_mode',m)}catch(e){}
 [].forEach.call(cs.querySelectorAll('.rv'),function(e){if(e.offsetParent)e.classList.add('in','on','v')});
 if(anim){cs.classList.remove('sw');void cs.offsetWidth;cs.classList.add('sw');setTimeout(function(){cs.classList.remove('sw')},600);
-if(ref&&ref.offsetParent&&g){g.scrollTop+=ref.getBoundingClientRect().top-top}else if(g){var t=cs.querySelector('.cstg');g.scrollTop=Math.max(0,g.scrollTop+(t.getBoundingClientRect().top-90))}}}
+if(still){}else if(ref&&ref.offsetParent&&g){g.scrollTop+=ref.getBoundingClientRect().top-top}else if(g){var hh=cs.querySelector('.cshd');g.scrollTop=Math.max(0,g.scrollTop+(hh.getBoundingClientRect().top-90))}}}
 [].forEach.call(bs,function(b){b.addEventListener('click',function(){set(b.dataset.m,true)})});
 var f=cs.querySelector('.csfull');if(f)f.addEventListener('click',function(){set('brief',false);var t=cs.querySelector('.cstg');if(g)g.scrollTop+=t.getBoundingClientRect().top-90;cs.classList.add('sw');setTimeout(function(){cs.classList.remove('sw')},600)});
 var m='short';try{m=localStorage.getItem('rp_cs_mode')||'short'}catch(e){}set(m,false)})})();</script><script>/* visit analytics: section time + approximate location, aggregated in insights */
