@@ -101,5 +101,25 @@ service cloud.firestore {
         && request.resource.data.note is string && request.resource.data.note.size() <= 300;
       allow delete: if isOwner();
     }
+
+    // Leo & Hedwig chat: "Leave Rohit a message". Visitors can only send; only Rohit can read or delete.
+    match /msgs/{msgId} {
+      allow read, delete: if isOwner();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'contact', 'msg', 'page', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && request.resource.data.contact is string && request.resource.data.contact.size() <= 100
+        && request.resource.data.msg is string && request.resource.data.msg.size() >= 2 && request.resource.data.msg.size() <= 1000
+        && request.resource.data.page is string && request.resource.data.page.size() <= 20
+        && request.resource.data.at == request.time;
+    }
+
+    // Leo & Hedwig chat: questions it couldn't answer. Visitors can only add; only Rohit can read or delete.
+    match /chatq/{qId} {
+      allow read, delete: if isOwner();
+      allow create: if request.resource.data.keys().hasOnly(['q', 'page', 'at'])
+        && request.resource.data.q is string && request.resource.data.q.size() >= 1 && request.resource.data.q.size() <= 200
+        && request.resource.data.page is string && request.resource.data.page.size() <= 20
+        && request.resource.data.at == request.time;
+    }
   }
 }
