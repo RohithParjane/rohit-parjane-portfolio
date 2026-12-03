@@ -3,7 +3,7 @@
 // Without the key it does nothing, and the message is still saved in Insights.
 const TO = 'rparjane@gmail.com';
 const SITE = 'https://rohit-parjane-portfolio.vercel.app';
-const PAGES = { recruiter: 'Recruiter view', home: 'Home', work: 'Work', case1: 'Case study 1', case2: 'Case study 2', about: 'My Story', play: 'Playground', resume: 'Resume', contact: 'Contact', insights: 'Insights' };
+const PAGES = { recruiter: 'Recruiter view', home: 'Home', work: 'Work', case1: 'Case study 1', case2: 'Case study 2', case5: 'Portfolio case study', about: 'My Story', play: 'Playground', resume: 'Resume', contact: 'Contact', insights: 'Insights' };
 
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const readBody = (req) => new Promise((resolve) => {
