@@ -2279,6 +2279,11 @@ html.rv-lock::-webkit-scrollbar{width:0;height:0;display:none}
 /* case study 5: the portfolio itself */
 @media(min-width:901px){#p-case5 .ftr{height:clamp(520px,53.4vw,780px)}}
 .cs .cfig.cphones img.cs5ph{border-radius:24px;border:1px solid rgba(214,171,96,.45)}
+
+/* pages: soft fade behind the header so scrolled text fades out before the logo */
+#hdf{position:fixed;top:0;left:0;right:0;height:calc(108px + env(safe-area-inset-top,0px));z-index:19;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(180deg,var(--hdbg,#0f2a52) 0,var(--hdbg,#0f2a52) 58%,rgba(15,42,82,0) 100%)}
+#hdf.on{opacity:1}
+@media(max-width:700px){#hdf{height:calc(84px + env(safe-area-inset-top,0px))}}
 </style>
 </head><body>
 <div id="cur"></div><div id="ldr" aria-label="Loading"><div class="ln">Rohit<br>Parjane</div><div class="lp"><span id="lnum">0</span><i>%</i></div><div class="lb"><b id="lbar"></b><img class="lemb" id="lemb" alt="" src="img/33c361a64091.webp"></div></div><script>(function(){var n=document.getElementById('lnum'),b=document.querySelector('#ldr .lb');if(!n||!b)return;function u(){var v=Math.max(0,Math.min(100,parseInt(n.textContent,10)||0));b.style.setProperty('--lp',v+'%')}new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u()})();</script>
@@ -3615,4 +3620,12 @@ addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKe
  var k=e.key,dir=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;
  if(k==='Home'||k==='End'){e.preventDefault();busy=performance.now();scrollTo(0,k==='Home'?hero.offsetTop:hero.offsetTop+tot());return}
  if(!dir)return;if(edge(dir)){if(dir>0){e.preventDefault();nudge()}return}e.preventDefault();if(performance.now()-busy<250)return;go(dir)});
+})();</script><script>(function(){
+/* header fade: shows once a page is scrolled; matches the page colour and leaves the scrollbar visible */
+var f=document.createElement('div');f.id='hdf';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
+function pg(){return document.body.classList.contains('po')?document.querySelector('.pg.on'):null}
+function up(){var p=pg();if(!p){f.classList.remove('on');return}var c=getComputedStyle(p).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'){f.style.setProperty('--hdbg',c);var m=c.match(/\d+(\.\d+)?/g);if(m)f.style.background='linear-gradient(180deg,'+c+' 0,'+c+' 58%,rgba('+m[0]+','+m[1]+','+m[2]+',0) 100%)'}f.style.right=(p.offsetWidth-p.clientWidth)+'px';f.classList.toggle('on',p.scrollTop>8)}
+document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('pg'))up()},true);
+new MutationObserver(function(){setTimeout(up,30)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('hashchange',function(){setTimeout(up,80)});addEventListener('resize',up);document.addEventListener('ftheme',function(){setTimeout(up,60)});up();
 })();</script></body></html>
