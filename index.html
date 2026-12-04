@@ -2818,6 +2818,12 @@ requestAnimationFrame(tick);
 var tr=document.createElement('div');tr.className='pft';var orig=[].slice.call(g.children);orig.forEach(function(c){tr.appendChild(c)});g.appendChild(tr);
 var setW=0,x=0,v=0,last=0,dn=null,hov=false,hold=0,SPEED=34,red=matchMedia('(prefers-reduced-motion:reduce)').matches;var CO={'Pratik Gupta':'daccess','Yashwant Khillare':'daccess','Vijay Janwale':'daccess','Yamini Lohar':'daccess','Pratik Kale':'daccess','Jay Thombre':'loyal'};
 orig.forEach(function(c){var n=(c.querySelector('.pfn b')||{}).textContent||'',w=((c.querySelector('.pfw')||{}).textContent||'')+' '+((c.querySelector('.pfn small')||{}).textContent||'');c.dataset.co=CO[n]||(/DAccess/i.test(w)?'daccess':/Loyal/i.test(w)?'loyal':/FitWay/i.test(w)?'fitway':'other')});
+/* every refresh: companies in a new order (never the same one first twice in a row), cards shuffled within each company */
+(function(){function sh(x){for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=x[i];x[i]=x[j];x[j]=t}return x}
+ var G={},K=[];orig.forEach(function(c){var k=c.dataset.co;if(!G[k]){G[k]=[];K.push(k)}G[k].push(c)});
+ var lf=null;try{lf=localStorage.getItem('rp_pf_first')}catch(e){}sh(K);if(K.length>1&&K[0]===lf){var t=K[0];K[0]=K[1];K[1]=t}
+ try{localStorage.setItem('rp_pf_first',K[0])}catch(e){}
+ orig=[];K.forEach(function(k){orig=orig.concat(sh(G[k]))});orig.forEach(function(c){tr.appendChild(c)})})();
 var flt='all',stat=false;function act(){return orig.filter(function(c){return flt==='all'||c.dataset.co===flt})}
 var ff=document.querySelector('.pff');if(ff){[].forEach.call(ff.querySelectorAll('button'),function(b){var k=b.dataset.co,n=k==='all'?orig.length:orig.filter(function(c){return c.dataset.co===k}).length;var s=document.createElement('span');s.textContent=n;b.appendChild(s);b.onclick=function(){if(flt===k)return;flt=k;[].forEach.call(ff.querySelectorAll('button'),function(o){var on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on)});g.classList.add('pfx');setTimeout(function(){x=0;v=0;setW=0;build();draw();g.classList.remove('pfx')},180);if(window.clarity)clarity('event','peer_filter_'+k)}})}
 function build(){[].slice.call(tr.querySelectorAll('[data-c]')).forEach(function(n){n.remove()});var A=act();orig.forEach(function(c){c.style.display=A.indexOf(c)>-1?'':'none'});var gap=parseFloat(getComputedStyle(tr).columnGap)||0;
