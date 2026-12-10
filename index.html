@@ -2213,6 +2213,10 @@ body.po #hero{opacity:0!important;transition:none!important}
 .c3qt span{font:600 10px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid rgba(214,171,96,.4);color:#d6ab60;animation:c3qtab 12s infinite}
 @keyframes c3qtab{0%,33%{background:#d6ab60;color:#0b1226}34%,100%{background:none;color:#d6ab60}}
 @media(prefers-reduced-motion:reduce){.cfig .c3qw img,.c3qt span{animation:none}.cfig .c3qw img:first-child{opacity:1}}
+
+/* fit animations in one view (case 3) */
+.c3qw{max-width:min(1000px,calc((100vh - 290px)*16/9));max-width:min(1000px,calc((100svh - 290px)*16/9))}
+.c3flow .c3offw{max-width:min(860px,calc((100vh - 300px)*1.5));max-width:min(860px,calc((100svh - 300px)*1.5))}
 /* case 3 UX layer */
 .c3aw{position:relative;margin:0 auto}
 .cfig .c3aw img{display:block;width:100%!important;max-height:none!important;height:auto;border-radius:6px}
